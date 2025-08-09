@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="journal.ReviewController"
+            prefHeight="600.0" prefWidth="600.0"
+            style="-fx-background-color: linear-gradient(to bottom right, #134e5e, #71b280);">
+
+    <children>
+        <Label layoutX="150" layoutY="15" text="Journal Entry Management"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;" />
+
+        <VBox layoutX="50" layoutY="60" spacing="15" prefWidth="500">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Title:" style="-fx-text-fill: white; -fx-font-weight: semi-bold;" prefWidth="80" />
+                <TextField fx:id="titleField" prefWidth="400" promptText="Entry Title" />
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Author:" style="-fx-text-fill: white; -fx-font-weight: semi-bold;" prefWidth="80" />
+                <TextField fx:id="authorField" prefWidth="400" promptText="Author Name" />
+            </HBox>
+
+            <VBox spacing="5">
+                <Label text="Review:" style="-fx-text-fill: white; -fx-font-weight: semi-bold;" />
+                <TextArea fx:id="reviewArea" prefWidth="500" prefHeight="100" promptText="Write your review here..." />
+            </VBox>
+
+            <HBox spacing="15" alignment="CENTER">
+                <Button fx:id="addBtn" text="Add" onAction="#handleAdd"
+                        style="-fx-background-color: #f67280; -fx-text-fill: white; -fx-font-weight: bold;" />
+                <Button fx:id="updateBtn" text="Update" onAction="#handleUpdate"
+                        style="-fx-background-color: #355c7d; -fx-text-fill: white; -fx-font-weight: bold;" />
+                <Button fx:id="deleteBtn" text="Delete" onAction="#handleDelete"
+                        style="-fx-background-color: #6c5b7b; -fx-text-fill: white; -fx-font-weight: bold;" />
+                <Button fx:id="clearBtn" text="Clear" onAction="#clearForm"
+                        style="-fx-background-color: #c06c84; -fx-text-fill: white; -fx-font-weight: bold;" />
+            </HBox>
+
+            <TableView fx:id="reviewTable" prefHeight="280" prefWidth="500" style="-fx-background-color: white;">
+                <columns>
+                    <TableColumn fx:id="titleCol" text="Title" prefWidth="160" />
+                    <TableColumn fx:id="authorCol" text="Author" prefWidth="160" />
+                    <TableColumn fx:id="reviewCol" text="Review" prefWidth="180" />
+                </columns>
+            </TableView>
+        </VBox>
+    </children>
+</AnchorPane>
